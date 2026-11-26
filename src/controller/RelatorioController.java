@@ -4,6 +4,8 @@ import dao.CustoDAO;
 import dao.VendaDAO;
 import model.Transacao;
 import model.Venda;
+import pattern.CalculoLucro;
+import pattern.LucroSimples;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -17,10 +19,13 @@ public class RelatorioController {
 
     private final CustoDAO custoDAO;
     private final VendaDAO vendaDAO;
+    private CalculoLucro calculoLucro;
 
     public RelatorioController(CustoDAO custoDAO, VendaDAO vendaDAO) {
+
         this.custoDAO = custoDAO;
         this.vendaDAO = vendaDAO;
+        this.calculoLucro = new LucroSimples();
     }
 
     public void lucroPorMes() {
@@ -43,7 +48,7 @@ public class RelatorioController {
         for (YearMonth mes : meses) {
             BigDecimal v = vendas.getOrDefault(mes, BigDecimal.ZERO);
             BigDecimal c = custos.getOrDefault(mes, BigDecimal.ZERO);
-            BigDecimal lucro = v.subtract(c);
+            BigDecimal lucro = calculoLucro.calcular(v, c);
 
             acumulado = acumulado.add(lucro);
 

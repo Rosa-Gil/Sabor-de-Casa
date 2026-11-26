@@ -5,14 +5,14 @@ import controller.ClienteController;
 import controller.CustoController;
 import controller.RelatorioController;
 import controller.VendaController;
-import dao.ClienteDAO;
-import dao.CompromissoDAO;
-import dao.CustoDAO;
-import dao.VendaDAO;
+import dao.*;
 import exception.SistemaException;
 import model.CategoriaCusto;
+import model.Cliente;
 import model.TipoCompromisso;
 import model.UnidadeMedida;
+import pattern.DAOFactory;
+import pattern.LogDAO;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -42,10 +42,11 @@ public class Main {
 
     public static void main(String[] args) {
 
-        ClienteDAO clienteDAO = new ClienteDAO();
-        CustoDAO custoDAO = new CustoDAO();
-        VendaDAO vendaDAO = new VendaDAO();
-        CompromissoDAO compromissoDAO = new CompromissoDAO();
+        ClienteDAO clienteDAO = DAOFactory.criarClienteDAO();
+        IDao<Cliente> clienteComLog = new LogDAO<>(clienteDAO);
+        CustoDAO custoDAO = DAOFactory.criarCustoDAO();
+        VendaDAO vendaDAO = DAOFactory.criarVendaDAO();
+        CompromissoDAO compromissoDAO = DAOFactory.criarCompromissoDAO();
 
         clientes = new ClienteController(clienteDAO, vendaDAO);
         custos = new CustoController(custoDAO);
@@ -111,7 +112,7 @@ public class Main {
                 System.out.println("4 - Excluir");
                 System.out.println("0 - Voltar");
 
-                int opcao = lerInteiro("Opção");
+                int opcao = lerOpcao("Opção");
 
                 switch (opcao) {
                     case 1:
@@ -127,9 +128,16 @@ public class Main {
                         break;
 
                     case 3:
+                        if (!clientes.temClientes()) {
+                            System.out.println("Nenhum cliente cadastrado.");
+                            break;
+                        }
+
                         clientes.listar();
+
                         int idAtualizar = lerInteiro("ID do cliente");
                         clientes.buscar(idAtualizar);
+
                         String novoNome = lerTexto("Novo nome");
                         String novoTelefone = lerTexto("Novo telefone");
 
@@ -150,6 +158,7 @@ public class Main {
 
                         clientes.listar();
                         clientes.excluir(lerInteiro("ID do cliente"));
+
                         System.out.println("Cliente excluído!");
                         break;
 
@@ -196,10 +205,18 @@ public class Main {
                         break;
 
                     case 3:
+                        if (!custos.temCustos()) {
+                            System.out.println("Nenhum custo registrado.");
+                            break;
+                        }
+
                         custos.listar();
+
                         int idCusto = lerInteiro("ID do custo");
                         custos.buscar(idCusto);
+
                         lerECadastrarCusto(idCusto);
+
                         System.out.println("Custo atualizado!");
                         break;
 
@@ -211,6 +228,7 @@ public class Main {
 
                         custos.listar();
                         custos.excluir(lerInteiro("ID do custo"));
+
                         System.out.println("Custo excluído!");
                         break;
 
@@ -290,10 +308,18 @@ public class Main {
                         break;
 
                     case 3:
+                        if (!vendas.temVendas()) {
+                            System.out.println("Nenhuma venda registrada.");
+                            break;
+                        }
+
                         vendas.listar();
+
                         int idVenda = lerInteiro("ID da venda");
                         vendas.buscar(idVenda);
+
                         lerECadastrarVenda(idVenda);
+
                         System.out.println("Venda atualizada!");
                         break;
 
@@ -305,6 +331,7 @@ public class Main {
 
                         vendas.listar();
                         vendas.excluir(lerInteiro("ID da venda"));
+
                         System.out.println("Venda excluída!");
                         break;
 
@@ -411,15 +438,23 @@ public class Main {
 
                         agenda.listarPendentes();
                         agenda.concluir(lerInteiro("ID do compromisso"));
+
                         System.out.println("Compromisso concluído!");
                         break;
 
                     case 5:
+                        if (!agenda.temCompromissos()) {
+                            System.out.println("Nenhum compromisso agendado.");
+                            break;
+                        }
+
                         agenda.listarTodos();
-                        int idCompromisso =
-                                lerInteiro("ID do compromisso");
+
+                        int idCompromisso = lerInteiro("ID do compromisso");
                         agenda.buscar(idCompromisso);
+
                         lerEAgendar(idCompromisso);
+
                         System.out.println("Compromisso atualizado!");
                         break;
 
@@ -431,6 +466,7 @@ public class Main {
 
                         agenda.listarTodos();
                         agenda.excluir(lerInteiro("ID do compromisso"));
+
                         System.out.println("Compromisso excluído!");
                         break;
 
