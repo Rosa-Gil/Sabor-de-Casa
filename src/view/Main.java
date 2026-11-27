@@ -48,7 +48,7 @@ public class Main {
         VendaDAO vendaDAO = DAOFactory.criarVendaDAO();
         CompromissoDAO compromissoDAO = DAOFactory.criarCompromissoDAO();
 
-        clientes = new ClienteController(clienteDAO, vendaDAO);
+        clientes = new ClienteController(clienteComLog, vendaDAO);
         custos = new CustoController(custoDAO);
         vendas = new VendaController(vendaDAO, clienteDAO);
         agenda = new AgendaController(compromissoDAO, clienteDAO);

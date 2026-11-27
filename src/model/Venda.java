@@ -27,4 +27,55 @@ public class Venda extends Transacao {
                 " | Qtd: " + quantidade.stripTrailingZeros().toPlainString() +
                 " | Total: R$ " + valorTotal;
     }
+
+    public static class Builder {
+
+        private LocalDate data;
+        private Cliente cliente;
+        private String produto;
+        private BigDecimal quantidade;
+        private BigDecimal valorUnitario;
+        private BigDecimal valorTotal;
+
+        public Builder data(LocalDate data) {
+            this.data = data;
+            return this;
+        }
+
+        public Builder cliente(Cliente cliente) {
+            this.cliente = cliente;
+            return this;
+        }
+
+        public Builder produto(String produto) {
+            this.produto = produto;
+            return this;
+        }
+
+        public Builder quantidade(BigDecimal quantidade) {
+            this.quantidade = quantidade;
+            return this;
+        }
+
+        public Builder valorUnitario(BigDecimal valorUnitario) {
+            this.valorUnitario = valorUnitario;
+            return this;
+        }
+
+        public Builder valorTotal(BigDecimal valorTotal) {
+            this.valorTotal = valorTotal;
+            return this;
+        }
+
+        public Venda build() {
+            return new Venda(
+                    data,
+                    cliente,
+                    produto,
+                    quantidade,
+                    valorUnitario,
+                    valorTotal
+            );
+        }
+    }
 }

@@ -1,6 +1,7 @@
 package controller;
 
 import dao.ClienteDAO;
+import dao.IDao;
 import dao.VendaDAO;
 import exception.SistemaException;
 import model.Cliente;
@@ -8,10 +9,10 @@ import java.util.List;
 
 public class ClienteController {
 
-    private final ClienteDAO clienteDAO;
+    private final IDao<Cliente> clienteDAO;
     private final VendaDAO vendaDAO;
 
-    public ClienteController(ClienteDAO clienteDAO, VendaDAO vendaDAO) {
+    public ClienteController(IDao<Cliente> clienteDAO, VendaDAO vendaDAO) {
         this.clienteDAO = clienteDAO;
         this.vendaDAO = vendaDAO;
     }
@@ -49,15 +50,7 @@ public class ClienteController {
     }
 
     public Cliente buscar(Integer id) throws SistemaException {
-        Cliente cliente = clienteDAO.buscarPorId(id);
-
-        if (cliente == null) {
-            throw new SistemaException(
-                    "Cliente com ID " + id + " não encontrado!"
-            );
-        }
-
-        return cliente;
+        return clienteDAO.buscarObrigatorio(id, "Cliente");
     }
 
     public void listar() {

@@ -52,15 +52,7 @@ public class VendaController {
     }
 
     public Venda buscar(Integer id) throws SistemaException {
-        Venda venda = vendaDAO.buscarPorId(id);
-
-        if (venda == null) {
-            throw new SistemaException(
-                    "Venda com ID " + id + " não encontrada!"
-            );
-        }
-
-        return venda;
+        return vendaDAO.buscarObrigatorio(id, "Venda");
     }
 
     public void listar() {
@@ -106,7 +98,13 @@ public class VendaController {
         BigDecimal[] valores = Transacao.calcularValores(
                 quantidade, unitario, total);
 
-        return new Venda(data, cliente, produto.trim(),
-                quantidade, valores[0], valores[1]);
+        return new Venda.Builder()
+                .data(data)
+                .cliente(cliente)
+                .produto(produto.trim())
+                .quantidade(quantidade)
+                .valorUnitario(valores[0])
+                .valorTotal(valores[1])
+                .build();
     }
 }

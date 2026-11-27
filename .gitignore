@@ -1,2 +1,10 @@
+# Configuração local do banco
+config.properties
+
+# Arquivos compilados
 out/
-fontes.txt
+build/
+
+# Configurações pessoais da IDE
+.idea/
+*.iml

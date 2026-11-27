@@ -60,16 +60,7 @@ public class AgendaController {
     }
 
     public Compromisso buscar(Integer id) throws SistemaException {
-        Compromisso compromisso =
-                compromissoDAO.buscarPorId(id);
-
-        if (compromisso == null) {
-            throw new SistemaException(
-                    "Compromisso com ID " + id + " não encontrado!"
-            );
-        }
-
-        return compromisso;
+        return compromissoDAO.buscarObrigatorio(id, "Compromisso");
     }
 
     public void listarTodos() {

@@ -52,13 +52,7 @@ public class CustoController {
     }
 
     public Custo buscar(Integer id) throws SistemaException {
-        Custo custo = custoDAO.buscarPorId(id);
-
-        if (custo == null) {
-            throw new SistemaException("Custo não encontrado!");
-        }
-
-        return custo;
+        return custoDAO.buscarObrigatorio(id, "Custo");
     }
 
     public void listar() {
