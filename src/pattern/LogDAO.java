@@ -5,28 +5,35 @@ import java.util.List;
 
 public class LogDAO<T> implements IDao<T> {
 
-    private IDao<T> dao;
+    private final IDao<T> dao;
 
     public LogDAO(IDao<T> dao) {
+        if (dao == null) {
+            throw new IllegalArgumentException("DAO não pode ser nulo.");
+        }
+
         this.dao = dao;
     }
 
     @Override
     public void salvar(T objeto) {
-        System.out.println("Salvando registro...");
+        System.out.println("[LOG] Salvando registro...");
         dao.salvar(objeto);
+        System.out.println("[LOG] Registro salvo!");
     }
 
     @Override
     public void atualizar(T objeto) {
-        System.out.println("Atualizando registro...");
+        System.out.println("[LOG] Atualizando registro...");
         dao.atualizar(objeto);
+        System.out.println("[LOG] Registro atualizado!");
     }
 
     @Override
     public void excluir(Integer id) {
-        System.out.println("Excluindo registro...");
+        System.out.println("[LOG] Excluindo registro...");
         dao.excluir(id);
+        System.out.println("[LOG] Registro excluído!");
     }
 
     @Override

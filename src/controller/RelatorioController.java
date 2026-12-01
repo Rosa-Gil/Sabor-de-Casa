@@ -3,9 +3,10 @@ package controller;
 import dao.CustoDAO;
 import dao.VendaDAO;
 import model.Transacao;
-import model.Venda;
 import pattern.CalculoLucro;
 import pattern.LucroSimples;
+import dto.VendaDTO;
+import java.util.function.Function;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -46,14 +47,22 @@ public class RelatorioController {
                 "Mês", "Vendas", "Custos", "Lucro");
 
         for (YearMonth mes : meses) {
-            BigDecimal v = vendas.getOrDefault(mes, BigDecimal.ZERO);
-            BigDecimal c = custos.getOrDefault(mes, BigDecimal.ZERO);
-            BigDecimal lucro = calculoLucro.calcular(v, c);
 
-            acumulado = acumulado.add(lucro);
+            ResumoMensal resumo = new ResumoMensal(
+                    mes,
+                    vendas.getOrDefault(mes, BigDecimal.ZERO),
+                    custos.getOrDefault(mes, BigDecimal.ZERO)
+            );
+
+            acumulado = acumulado.add(resumo.getLucro());
 
             System.out.printf("%02d/%d %12s %12s %12s%n",
-                    mes.getMonthValue(), mes.getYear(), v, c, lucro);
+                    resumo.getMes().getMonthValue(),
+                    resumo.getMes().getYear(),
+                    resumo.getTotalVendas(),
+                    resumo.getTotalCustos(),
+                    resumo.getLucro()
+            );
         }
 
         System.out.println("Lucro acumulado: R$ " + acumulado);
@@ -86,29 +95,25 @@ public class RelatorioController {
     }
 
     public void produtosMaisVendidos() {
+        List<VendaDTO> vendas = vendaDAO.listarDTOs();
+
         imprimirRanking("Produtos mais vendidos",
-                vendaDAO.listarTodos().stream()
-                        .collect(Collectors.groupingBy(
-                                Venda::getProduto,
-                                Collectors.reducing(
-                                        BigDecimal.ZERO,
-                                        Venda::getValorTotal,
-                                        BigDecimal::add
-                                )
-                        )));
+                agruparVendas(
+                        vendas,
+                        VendaDTO::getProduto,
+                        VendaDTO::getValorTotal
+                ));
     }
 
     public void melhoresClientes() {
+        List<VendaDTO> vendas = vendaDAO.listarDTOs();
+
         imprimirRanking("Melhores clientes",
-                vendaDAO.listarTodos().stream()
-                        .collect(Collectors.groupingBy(
-                                v -> v.getCliente().getNome(),
-                                Collectors.reducing(
-                                        BigDecimal.ZERO,
-                                        Venda::getValorTotal,
-                                        BigDecimal::add
-                                )
-                        )));
+                agruparVendas(
+                        vendas,
+                        VendaDTO::getNomeCliente,
+                        VendaDTO::getValorTotal
+                ));
     }
 
     private <T extends Transacao> Map<YearMonth, BigDecimal> somarPorMes(List<T> itens) {
@@ -135,5 +140,58 @@ public class RelatorioController {
                 .sorted((a, b) -> b.getValue().compareTo(a.getValue()))
                 .forEach(e -> System.out.printf("%-30s R$ %s%n",
                         e.getKey(), e.getValue()));
+    }
+
+    private <T> Map<String, BigDecimal> agruparVendas(
+            List<T> vendas,
+            Function<T, String> criterio,
+            Function<T, BigDecimal> valor) {
+
+        return vendas.stream()
+                .collect(Collectors.groupingBy(
+                        criterio,
+                        Collectors.reducing(
+                                BigDecimal.ZERO,
+                                valor,
+                                BigDecimal::add
+                        )
+                ));
+    }
+
+    private class ResumoMensal {
+
+        private final YearMonth mes;
+        private final BigDecimal totalVendas;
+        private final BigDecimal totalCustos;
+        private final BigDecimal lucro;
+
+        public ResumoMensal(YearMonth mes,
+                            BigDecimal totalVendas,
+                            BigDecimal totalCustos) {
+
+            this.mes = mes;
+            this.totalVendas = totalVendas;
+            this.totalCustos = totalCustos;
+
+            this.lucro = RelatorioController.this.calculoLucro.calcular(
+                    totalVendas, totalCustos
+            );
+        }
+
+        public YearMonth getMes() {
+            return mes;
+        }
+
+        public BigDecimal getTotalVendas() {
+            return totalVendas;
+        }
+
+        public BigDecimal getTotalCustos() {
+            return totalCustos;
+        }
+
+        public BigDecimal getLucro() {
+            return lucro;
+        }
     }
 }

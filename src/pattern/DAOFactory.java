@@ -15,11 +15,11 @@ public class DAOFactory {
         return new CustoDAO();
     }
 
-    public static VendaDAO criarVendaDAO() {
-        return new VendaDAO();
+    public static VendaDAO criarVendaDAO(ClienteDAO clienteDAO) {
+        return new VendaDAO(clienteDAO);
     }
 
-    public static CompromissoDAO criarCompromissoDAO() {
-        return new CompromissoDAO();
+    public static CompromissoDAO criarCompromissoDAO(ClienteDAO clienteDAO) {
+        return new CompromissoDAO(clienteDAO);
     }
 }

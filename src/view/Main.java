@@ -43,10 +43,15 @@ public class Main {
     public static void main(String[] args) {
 
         ClienteDAO clienteDAO = DAOFactory.criarClienteDAO();
+
         IDao<Cliente> clienteComLog = new LogDAO<>(clienteDAO);
+
         CustoDAO custoDAO = DAOFactory.criarCustoDAO();
-        VendaDAO vendaDAO = DAOFactory.criarVendaDAO();
-        CompromissoDAO compromissoDAO = DAOFactory.criarCompromissoDAO();
+
+        VendaDAO vendaDAO = DAOFactory.criarVendaDAO(clienteDAO);
+
+        CompromissoDAO compromissoDAO =
+                DAOFactory.criarCompromissoDAO(clienteDAO);
 
         clientes = new ClienteController(clienteComLog, vendaDAO);
         custos = new CustoController(custoDAO);
