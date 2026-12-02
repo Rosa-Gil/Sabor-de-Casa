@@ -29,6 +29,7 @@ public class Venda extends Transacao {
     }
 
     // PATTERN CRIACIONAL - BUILDER: permite construir um objeto Venda passo a passo.
+    // CLASSE INTERNA
     public static class Builder {
 
         private LocalDate data;
@@ -68,7 +69,6 @@ public class Venda extends Transacao {
             return this;
         }
 
-        // CLASSE ANINHADA
         public Venda build() {
             return new Venda(
                     data,
