@@ -69,6 +69,7 @@ public class RelatorioController {
     }
 
     // STREAM
+    // LAMBDA
     public void custosPorCategoria() {
         imprimirRanking("Custos por categoria",
                 custoDAO.listarTodos().stream()
@@ -83,6 +84,7 @@ public class RelatorioController {
     }
 
     // STREAM
+    //LAMBDA
     public void custosPorLocal() {
         imprimirRanking("Custos por local de compra",
                 custoDAO.listarTodos().stream()
@@ -120,6 +122,7 @@ public class RelatorioController {
     }
 
     // STREAMS
+    // LAMBDA
     private <T extends Transacao> Map<YearMonth, BigDecimal> somarPorMes(List<T> itens) {
         return itens.stream()
                 .collect(Collectors.groupingBy(
@@ -141,6 +144,7 @@ public class RelatorioController {
         }
 
         // STREAM
+        // LAMBDA
         dados.entrySet().stream()
                 .sorted((a, b) -> b.getValue().compareTo(a.getValue()))
                 .forEach(e -> System.out.printf("%-30s R$ %s%n",
