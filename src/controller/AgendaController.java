@@ -67,7 +67,8 @@ public class AgendaController {
         imprimir(compromissoDAO.listarTodos());
     }
 
-    // LAMBDA: filtra os compromissos utilizando uma expressão que verifica se estão pendentes.
+    // LAMBDA
+    // STREAM
     public void listarPendentes() {
         List<Compromisso> pendentes = compromissoDAO.listarTodos().stream()
                 .filter(c -> !c.getConcluido())

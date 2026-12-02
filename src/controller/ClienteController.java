@@ -39,7 +39,8 @@ public class ClienteController {
     public void excluir(Integer id) throws SistemaException {
         buscar(id);
 
-        // LAMBDA: verifica se existe alguma venda associada ao cliente informado.
+        // LAMBDA
+        // STREAM
         boolean temVendas = vendaDAO.listarTodos().stream()
                 .anyMatch(v -> v.getCliente().getId().equals(id));
 

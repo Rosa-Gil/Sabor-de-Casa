@@ -65,6 +65,7 @@ public class CustoController {
 
         custos.forEach(System.out::println);
 
+        // STREAM
         BigDecimal soma = custos.stream()
                 .map(Custo::getValorTotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);

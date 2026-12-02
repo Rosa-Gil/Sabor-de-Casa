@@ -68,6 +68,7 @@ public class Venda extends Transacao {
             return this;
         }
 
+        // CLASSE ANINHADA
         public Venda build() {
             return new Venda(
                     data,

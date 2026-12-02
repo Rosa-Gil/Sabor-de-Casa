@@ -68,6 +68,7 @@ public class RelatorioController {
         System.out.println("Lucro acumulado: R$ " + acumulado);
     }
 
+    // STREAM
     public void custosPorCategoria() {
         imprimirRanking("Custos por categoria",
                 custoDAO.listarTodos().stream()
@@ -81,6 +82,7 @@ public class RelatorioController {
                         )));
     }
 
+    // STREAM
     public void custosPorLocal() {
         imprimirRanking("Custos por local de compra",
                 custoDAO.listarTodos().stream()
@@ -117,7 +119,7 @@ public class RelatorioController {
                 ));
     }
 
-    // STREAMS: agrupa as transações por mês e soma os valores utilizando operações funcionais.
+    // STREAMS
     private <T extends Transacao> Map<YearMonth, BigDecimal> somarPorMes(List<T> itens) {
         return itens.stream()
                 .collect(Collectors.groupingBy(
@@ -138,18 +140,20 @@ public class RelatorioController {
             return;
         }
 
+        // STREAM
         dados.entrySet().stream()
                 .sorted((a, b) -> b.getValue().compareTo(a.getValue()))
                 .forEach(e -> System.out.printf("%-30s R$ %s%n",
                         e.getKey(), e.getValue()));
     }
 
-    // FUNCTION: recebe funções como parâmetros para definir como agrupar e somar os dados.
+    // FUNCTION
     private <T> Map<String, BigDecimal> agruparVendas(
             List<T> vendas,
             Function<T, String> criterio,
             Function<T, BigDecimal> valor) {
 
+        // STREAM
         return vendas.stream()
                 .collect(Collectors.groupingBy(
                         criterio,
