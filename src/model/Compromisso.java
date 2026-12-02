@@ -2,7 +2,7 @@ package model;
 
 import java.time.LocalDateTime;
 
-// WRAPPER CLASS: Boolean
+// WRAPPER CLASS
 public class Compromisso implements Entidade {
 
     private Integer id;
