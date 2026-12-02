@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+// relaciona os atributos da classe Cliente com a tabela clientes.
 public class ClienteDAO extends AbstractDAO<Cliente> {
 
     @Override
@@ -42,6 +43,7 @@ public class ClienteDAO extends AbstractDAO<Cliente> {
         comando.setInt(3, cliente.getId());
     }
 
+    // transforma um registro do banco em um objeto Cliente.
     @Override
     protected Cliente mapear(ResultSet resultado) throws SQLException {
 

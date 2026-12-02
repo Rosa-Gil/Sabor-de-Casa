@@ -11,6 +11,7 @@ import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.List;
 
+// relaciona a classe Venda com a tabela vendas e seu cliente associado.
 public class VendaDAO extends AbstractDAO<Venda> {
 
     private final ClienteDAO clienteDAO;
@@ -65,6 +66,7 @@ public class VendaDAO extends AbstractDAO<Venda> {
         comando.setInt(7, venda.getId());
     }
 
+    // recupera a venda e reconstrói o relacionamento com Cliente.
     @Override
     protected Venda mapear(ResultSet resultado) throws SQLException {
 
@@ -90,6 +92,7 @@ public class VendaDAO extends AbstractDAO<Venda> {
         return venda;
     }
 
+    // DTO: consulta as vendas e os clientes e transforma os resultados em objetos VendaDTO.
     public List<VendaDTO> listarDTOs() {
 
         List<VendaDTO> lista = new ArrayList<>();

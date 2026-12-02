@@ -10,6 +10,7 @@ public class Compromisso implements Entidade {
     private TipoCompromisso tipo;
     private Cliente cliente;
     private Boolean concluido;
+    // WRAPPER CLASS: Boolean representa o tipo primitivo boolean como objeto.
 
     public Compromisso(LocalDateTime dataHora, String titulo,
                        TipoCompromisso tipo, Cliente cliente) {

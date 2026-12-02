@@ -94,6 +94,7 @@ public class RelatorioController {
                         )));
     }
 
+    // recebe os dados simplificados das vendas para gerar o relatório.
     public void produtosMaisVendidos() {
         List<VendaDTO> vendas = vendaDAO.listarDTOs();
 
@@ -116,6 +117,7 @@ public class RelatorioController {
                 ));
     }
 
+    // STREAMS: agrupa as transações por mês e soma os valores utilizando operações funcionais.
     private <T extends Transacao> Map<YearMonth, BigDecimal> somarPorMes(List<T> itens) {
         return itens.stream()
                 .collect(Collectors.groupingBy(
@@ -142,6 +144,7 @@ public class RelatorioController {
                         e.getKey(), e.getValue()));
     }
 
+    // FUNCTION: recebe funções como parâmetros para definir como agrupar e somar os dados.
     private <T> Map<String, BigDecimal> agruparVendas(
             List<T> vendas,
             Function<T, String> criterio,
@@ -158,6 +161,7 @@ public class RelatorioController {
                 ));
     }
 
+    // CLASSE INTERNA: representa o resumo financeiro mensal e acessa os dados da classe externa.
     private class ResumoMensal {
 
         private final YearMonth mes;

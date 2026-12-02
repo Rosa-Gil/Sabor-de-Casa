@@ -5,6 +5,7 @@ import dao.CustoDAO;
 import dao.VendaDAO;
 import dao.CompromissoDAO;
 
+// STREAMS: percorre as vendas, obtém os valores totais e calcula a soma.
 public class DAOFactory {
 
     public static ClienteDAO criarClienteDAO() {

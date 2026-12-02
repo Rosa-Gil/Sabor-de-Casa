@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.sql.Types;
 
+// relaciona a classe Compromisso com a tabela compromissos.
 public class CompromissoDAO extends AbstractDAO<Compromisso> {
 
     private final ClienteDAO clienteDAO;
@@ -70,6 +71,7 @@ public class CompromissoDAO extends AbstractDAO<Compromisso> {
         comando.setInt(6, compromisso.getId());
     }
 
+    // relaciona a classe Compromisso com a tabela compromissos.
     @Override
     protected Compromisso mapear(ResultSet resultado) throws SQLException {
 

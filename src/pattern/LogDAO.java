@@ -3,6 +3,7 @@ package pattern;
 import dao.IDao;
 import java.util.List;
 
+// PATTERN ESTRUTURAL - DECORATOR: adiciona funcionalidades de log sem modificar o DAO original.
 public class LogDAO<T> implements IDao<T> {
 
     private final IDao<T> dao;

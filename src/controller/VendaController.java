@@ -65,6 +65,7 @@ public class VendaController {
 
         vendas.forEach(System.out::println);
 
+        // STREAMS: percorre as vendas, obtém os valores totais e calcula a soma.
         BigDecimal soma = vendas.stream()
                 .map(Venda::getValorTotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -98,6 +99,7 @@ public class VendaController {
         BigDecimal[] valores = Transacao.calcularValores(
                 quantidade, unitario, total);
 
+        // BUILDER: constrói a venda utilizando os valores informados gradualmente.
         return new Venda.Builder()
                 .data(data)
                 .cliente(cliente)

@@ -28,6 +28,7 @@ public class Venda extends Transacao {
                 " | Total: R$ " + valorTotal;
     }
 
+    // PATTERN CRIACIONAL - BUILDER: permite construir um objeto Venda passo a passo.
     public static class Builder {
 
         private LocalDate data;

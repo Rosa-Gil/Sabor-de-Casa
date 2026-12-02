@@ -3,6 +3,7 @@ package dto;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+// DTO: transporta somente os dados necessários da venda para os relatórios.
 public class VendaDTO {
 
     private final Integer id;

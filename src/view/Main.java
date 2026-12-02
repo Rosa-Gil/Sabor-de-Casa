@@ -25,6 +25,7 @@ public class Main {
 
     private static final Scanner scanner = new Scanner(System.in);
 
+    // CLASSE ANINHADA: representa uma exceção utilizada para retornar aos menus anteriores.
     private static class VoltarMenuException extends RuntimeException {
     }
 
@@ -44,6 +45,7 @@ public class Main {
 
         ClienteDAO clienteDAO = DAOFactory.criarClienteDAO();
 
+        // DECORATOR: envolve o ClienteDAO para adicionar registros de log às operações.
         IDao<Cliente> clienteComLog = new LogDAO<>(clienteDAO);
 
         CustoDAO custoDAO = DAOFactory.criarCustoDAO();

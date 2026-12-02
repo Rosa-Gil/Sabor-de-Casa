@@ -10,6 +10,8 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
+// DAO GENÉRICO: implementa as operações CRUD utilizando JDBC e SQL.
+// GENERICS: permite reutilizar o DAO para diferentes tipos de entidades, sem duplicar código.
 public abstract class AbstractDAO<T extends Entidade> implements IDao<T> {
 
     protected abstract String getNomeTabela();

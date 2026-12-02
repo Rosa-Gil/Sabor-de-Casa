@@ -3,6 +3,8 @@ package dao;
 import exception.SistemaException;
 import java.util.List;
 
+// PADRÃO DAO: define as operações de persistência que os DAOs devem implementar.
+// INTERFACE GENÉRICA: define operações que podem trabalhar com diferentes tipos de objetos.
 public interface IDao<T> {
 
     void salvar(T objeto);

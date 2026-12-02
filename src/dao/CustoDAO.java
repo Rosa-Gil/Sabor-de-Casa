@@ -9,6 +9,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+// associa os atributos da classe Custo com as colunas da tabela custos.
 public class CustoDAO extends AbstractDAO<Custo> {
 
     @Override
@@ -56,6 +57,7 @@ public class CustoDAO extends AbstractDAO<Custo> {
         comando.setInt(9, custo.getId());
     }
 
+    //recupera os dados e converte datas e enums para seus tipos Java.
     @Override
     protected Custo mapear(ResultSet resultado) throws SQLException {
 
